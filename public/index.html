@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREATORIUM — Discord Bot Control & AI Command Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- แถบนำทางด้านบน -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('landing')" style="cursor:pointer;">
+        <svg class="discord-logo" width="26" height="26" viewBox="0 0 127.14 96.36" fill="currentColor">
+          <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+        </svg>
+        <div>
+          <span>CREATORIUM</span>
+          <small class="brand-sub">BOT CONTROL & AI ENGINE</small>
+        </div>
+      </div>
+
+      <!-- เมนูหลักเมื่อเข้าสู่ระบบแล้ว -->
+      <nav class="desktop-nav" id="mainTopNav" style="display:none;">
+        <button class="nav-link active" data-view="servers">🎮 เซิร์ฟเวอร์</button>
+        <button class="nav-link" data-view="dashboard">⚡ แดชบอร์ดบอท</button>
+        <button class="nav-link" data-view="shop">🛒 ร้านค้า</button>
+        <button class="nav-link owner-only-el" data-view="owner" style="display:none;color:#ffffff;border:1px solid #52525b;">👑 หลังบ้านเจ้าของเว็บ</button>
+      </nav>
+
+      <!-- ข้อมูลผู้ใช้ / ปุ่มเข้าสู่ระบบ -->
+      <div class="user-header-area" id="userHeaderArea">
+        <a href="/auth/discord" class="btn-white-sm">เข้าสู่ระบบด้วย Discord</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+  <section id="view-landing" class="app-view active">
+    <div class="landing-container">
+      <div class="hero-box">
+        <div class="ai-badge">SYSTEM ONLINE • MONOCHROME EDITION</div>
+        <h1 class="hero-title">ควบคุมบอท Discord ครบวงจร<br>พร้อม AI สร้างคำสั่งอัตโนมัติในคลิกเดียว</h1>
+        <p class="hero-desc">
+          จัดการยศ ระบบ Ticket รายงานผู้กระทำผิด รับสมัครทีมงาน และสั่งให้ AI เขียนคำสั่งใหม่ทั้ง <code>/</code> และ <code>!</code> ใช้งานได้จริงทันทีโดยไม่ต้องเขียนโค้ดเอง
+        </p>
+        <div class="hero-cta-group">
+          <a href="/auth/discord" class="btn-primary-lg">เข้าสู่ระบบด้วย Discord</a>
+          <a id="landingInviteBtn" href="#" target="_blank" class="btn-outline-lg">+ เชิญบอทเข้าเซิร์ฟเวอร์</a>
+        </div>
+
+        <div class="public-stats-bar">
+          <div class="pub-stat">
+            <strong id="statGuilds">-</strong>
+            <span>เซิร์ฟเวอร์ที่เชื่อมต่อ</span>
+          </div>
+          <div class="pub-stat">
+            <strong id="statUsers">-</strong>
+            <span>ผู้ใช้งานทั้งหมด</span>
+          </div>
+          <div class="pub-stat">
+            <strong id="statPing">- ms</strong>
+            <span>ความเร็วตอบสนองบอท</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-ico">🤖</div>
+          <h3>CREATORIUM AI Command Engine</h3>
+          <p>พิมพ์สั่ง AI เป็นภาษาไทยเพื่อสร้าง Slash Command (/) และคำสั่งแชท (!) พร้อมรันโค้ด Discord.js จริงทันที</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🎭</div>
+          <h3>จัดการยศ & ระบบปุ่มกดอัตโนมัติ</h3>
+          <p>สร้างปุ่มกดรับยศ Dropdown เลือกยศ จัดการยศรายบุคคล และสร้างยศใหม่ได้จากหน้าเว็บทั้งมือถือและคอม</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🛡️</div>
+          <h3>ระบบ Ticket รายงาน & รับสมัครทีมงาน</h3>
+          <p>เปิดห้องร้องเรียนส่วนตัวอัตโนมัติ ฟอร์มรายงานผู้กระทำผิด และระบบรับสมัครทีมงานส่งตรงถึงแอดมิน</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">💳</div>
+          <h3>เติมเหรียญผ่าน Discord ซิงค์เข้าเว็บทันที</h3>
+          <p>ใช้คำสั่ง <code>/topup-bank</code> แนบสลิปหรือ <code>/topup-truemoney</code> ใน Discord เหรียญเข้าบัญชีบนเว็บอัตโนมัติ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: SERVER PICKER ==================== -->
+  <section id="view-servers" class="app-view">
+    <main class="container">
+      <div class="picker-header">
+        <div>
+          <h2>เลือกเซิร์ฟเวอร์ที่ต้องการจัดการ</h2>
+          <p class="meta-sub">แสดงเฉพาะเซิร์ฟเวอร์ที่คุณมีสิทธิ์แอดมิน (Administrator)</p>
+        </div>
+        <a id="pickerInviteBtn" href="#" target="_blank" class="btn-white-sm">+ เชิญบอทเข้าเซิร์ฟเวอร์เพิ่ม</a>
+      </div>
+      <div id="serverCardsGrid" class="server-cards-grid">
+        <div class="card">กำลังโหลดรายชื่อเซิร์ฟเวอร์...</div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== VIEW 3: BOT DASHBOARD ==================== -->
+  <section id="view-dashboard" class="app-view">
+    <main class="container">
+      <section class="server-header-bar">
+        <div class="server-select-wrap">
+          <span class="server-icon">🎮</span>
+          <select id="serverSelect" aria-label="เลือกเซิร์ฟเวอร์"></select>
+        </div>
+        <div class="mini-status">
+          <span class="status-dot online" id="statusDot"></span>
+          <span id="statusText">ONLINE</span>
+          <span class="ping-pill" id="pingPill">24ms</span>
+        </div>
+      </section>
+
+      <!-- แถบสถิติ 4 ช่อง -->
+      <div class="stats-4-grid">
+        <div class="stat-mini-card">
+          <span>สมาชิกทั้งหมด</span>
+          <strong id="dStatMembers">0</strong>
+        </div>
+        <div class="stat-mini-card">
+          <span>ห้องแชท</span>
+          <strong id="dStatChannels">0</strong>
+        </div>
+        <div class="stat-mini-card">
+          <span>จำนวนยศ</span>
+          <strong id="dStatRoles">0</strong>
+        </div>
+        <div class="stat-mini-card">
+          <span>สถานะบอท</span>
+          <strong id="dStatPing">24 ms</strong>
+        </div>
+      </div>
+
+      <!-- แท็บย่อยภายในแดชบอร์ด -->
+      <div class="category-pills">
+        <button class="pill active" onclick="switchDashTab('commands', this)">🎛️ หมวดหมู่คำสั่ง & AI</button>
+        <button class="pill" onclick="switchDashTab('roles', this)">🎭 ศูนย์จัดการยศ</button>
+        <button class="pill" onclick="switchDashTab('control', this)">⚡ ควบคุม & ประกาศ</button>
+        <button class="pill" onclick="switchDashTab('logs', this)">📜 ประวัติการทำงาน</button>
+      </div>
+
+      <!-- SUB-TAB 1: คำสั่ง & AI -->
+      <div id="dash-commands" class="dash-subtab active">
+        <section id="aiBuilderSection" class="ai-builder-card compact-ai-box" style="display:none; margin-bottom:18px;">
+          <div class="ai-builder-top-row">
+            <div>
+              <span class="ai-badge">CREATORIUM AI ENGINE</span>
+              <h3>สร้างคำสั่งบอทด้วย AI (รองรับทั้ง / และ !)</h3>
+            </div>
+            <span id="creatoriumStatusBadge" class="cmd-tag">🔒 ยังไม่ปลดล็อค</span>
+          </div>
+
+          <div id="aiLockedOverlay" class="ai-locked-box">
+            <p>ปลดล็อคแพ็กเกจ <strong>CREATORIUM</strong> ในหน้าร้านค้า เพื่อใช้งานระบบ AI สร้างคำสั่งบอทอิสระทั้ง <code>/</code> และ <code>!</code></p>
+            <button class="btn-white-sm" onclick="switchView('shop')">🛒 ไปหน้าร้านค้า CREATORIUM</button>
+          </div>
+
+          <div id="aiUnlockedContent" style="display:none;">
+            <div class="ai-compact-input-row">
+              <input type="text" id="aiCmdPrompt" class="text-input" placeholder="เช่น สร้างคำสั่ง /โหวต ให้กรอกหัวข้อแล้วบอทส่ง Embed พร้อมปุ่มกด..." />
+              <button id="btnGenerateAi" class="btn-primary" onclick="generateAiCommand()">✨ สร้างคำสั่ง</button>
+            </div>
+
+            <div id="aiPreviewBox" class="ai-preview-box" style="display:none;">
+              <div class="ai-preview-grid">
+                <div class="form-group">
+                  <label class="form-label">ชื่อคำสั่ง (/ หรือ !)</label>
+                  <input type="text" id="aiEditTrigger" class="text-input" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">รูปแบบการตอบกลับ</label>
+                  <select id="aiEditReplyType" class="channel-select" style="width:100%;">
+                    <option value="embed">Embed การ์ดสวยงาม</option>
+                    <option value="text">ข้อความธรรมดา</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">หัวข้อ Embed</label>
+                  <input type="text" id="aiEditEmbedTitle" class="text-input" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">มอบยศอัตโนมัติ (ถ้ามี)</label>
+                  <select id="aiEditGrantRole" class="channel-select" style="width:100%;"></select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:8px;">
+                <label class="form-label">ข้อความเนื้อหา</label>
+                <textarea id="aiEditContent" rows="2" class="text-input"></textarea>
+              </div>
+              <div class="form-group" style="margin-top:8px;">
+                <label class="form-label">โค้ดการทำงานของบอท (AI Logic — รัน Discord.js จริง)</label>
+                <textarea id="aiEditExecutionCode" rows="4" class="text-input" style="font-family:monospace;font-size:12px;"></textarea>
+              </div>
+              <div class="ai-checkbox-row">
+                <label><input type="checkbox" id="aiEditAdminOnly" /> เฉพาะแอดมินเท่านั้น</label>
+                <label><input type="checkbox" id="aiEditDeleteMsg" /> ลบข้อความคำสั่งผู้ใช้</label>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <button class="btn-primary" onclick="saveAiCommand()">💾 บันทึกและส่งขออนุมัติ</button>
+                <button class="btn-outline-sm" onclick="document.getElementById('aiPreviewBox').style.display='none'">ยกเลิก</button>
+              </div>
+            </div>
+
+            <div id="aiSavedCommandsList" class="ai-saved-list" style="margin-top:12px;"></div>
+          </div>
+        </section>
+
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">🔍 จัดการผู้ใช้โดยตรง</span>
+              <span class="cmd-tag">Moderation</span>
+            </div>
+            <p class="cmd-desc">เลือกสมาชิกเพื่อ ให้ยศ, ถอดยศ, Timeout, เตะ, แบน หรือส่งข้อความเตือน DM</p>
+            <button class="btn-cmd" onclick="openCmdModal('manage-user')">เปิดจัดการผู้ใช้</button>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">/setup_buttons</span>
+              <span class="cmd-tag">Roles</span>
+            </div>
+            <p class="cmd-desc">สร้างปุ่มกดรับยศลงในห้องแชทที่เลือก</p>
+            <button class="btn-cmd" onclick="openCmdModal('setup_buttons')">สร้างปุ่มรับยศ</button>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">/setup_dropdown</span>
+              <span class="cmd-tag">Roles</span>
+            </div>
+            <p class="cmd-desc">สร้างเมนู Dropdown เลือกยศหลายรายการลงห้องแชท</p>
+            <button class="btn-cmd" onclick="openCmdModal('setup_dropdown')">สร้างเมนู Dropdown</button>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">/setup-ticket</span>
+              <span class="cmd-tag">Ticket</span>
+            </div>
+            <p class="cmd-desc">สร้างปุ่มเปิดห้องร้องเรียนส่วนตัว (Ticket) อัตโนมัติ</p>
+            <button class="btn-cmd" onclick="openCmdModal('setup-ticket')">สร้างปุ่ม Ticket</button>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">/setup-report</span>
+              <span class="cmd-tag">Report</span>
+            </div>
+            <p class="cmd-desc">สร้างปุ่มเปิดฟอร์มรายงานผู้กระทำผิด</p>
+            <button class="btn-cmd" onclick="openCmdModal('setup-report')">สร้างปุ่มรายงาน</button>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">/setup-staff-apply</span>
+              <span class="cmd-tag">Staff</span>
+            </div>
+            <p class="cmd-desc">สร้างปุ่มกรอกใบสมัครทีมงานลงในห้องแชท</p>
+            <button class="btn-cmd" onclick="openCmdModal('setup-staff-apply')">สร้างปุ่มสมัครทีมงาน</button>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">/setup-boost</span>
+              <span class="cmd-tag">Boost</span>
+            </div>
+            <p class="cmd-desc">ตั้งค่าห้องและข้อความขอบคุณผู้ที่ Boost เซิร์ฟเวอร์</p>
+            <button class="btn-cmd" onclick="openCmdModal('setup-boost')">ตั้งค่า Server Boost</button>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <span class="cmd-badge">/test-boost</span>
+              <span class="cmd-tag">Test</span>
+            </div>
+            <p class="cmd-desc">ทดสอบส่งข้อความแจ้งเตือน Boost จำลองทันที</p>
+            <button class="btn-cmd" onclick="openCmdModal('test-boost')">▶ ทดสอบ Boost</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: ศูนย์จัดการยศ -->
+      <div id="dash-roles" class="dash-subtab" style="display:none;">
+        <div class="dashboard-grid">
+          <section class="card">
+            <h2 class="card-title">➕ สร้างยศใหม่ในเซิร์ฟเวอร์</h2>
+            <div class="form-group">
+              <label class="form-label">ชื่อยศ</label>
+              <input type="text" id="newRoleName" class="text-input" placeholder="เช่น VIP Member" />
+            </div>
+            <div class="form-group" style="margin-top:10px;">
+              <label class="form-label">สีของยศ</label>
+              <input type="color" id="newRoleColor" value="#ffffff" style="width:100%;height:40px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:8px;" />
+            </div>
+            <button class="btn-primary full-width" onclick="createGuildRole()">สร้างยศทันที</button>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">🎭 มอบ / ถอดยศให้สมาชิก</h2>
+            <div class="form-group">
+              <label class="form-label">เลือกสมาชิก</label>
+              <select id="roleTargetMember" class="channel-select" style="width:100%;"></select>
+            </div>
+            <div class="form-group" style="margin-top:10px;">
+              <label class="form-label">เลือกยศ</label>
+              <select id="roleTargetRole" class="channel-select" style="width:100%;"></select>
+            </div>
+            <div class="control-buttons" style="margin-top:12px;">
+              <button class="btn-primary" onclick="memberRoleAction('add')">+ มอบยศ</button>
+              <button class="btn-outline-sm" onclick="memberRoleAction('remove')">- ถอดยศ</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3: ควบคุม & ประกาศ -->
+      <div id="dash-control" class="dash-subtab" style="display:none;">
+        <div class="dashboard-grid">
+          <section class="card">
+            <div class="status-top">
+              <div>
+                <h2 class="card-title">ควบคุมสถานะบอทในเซิร์ฟเวอร์</h2>
+                <p class="meta-sub">เปิด/ปิดการตอบสนองคำสั่งในเซิร์ฟเวอร์นี้</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="masterPowerSwitch" checked onchange="toggleBotPower(this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="control-buttons">
+              <button class="btn-control" onclick="sendBotControl('pause')">⏸ PAUSE BOT</button>
+              <button class="btn-control" onclick="sendBotControl('restart')">🔄 RESTART</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">📢 ส่งประกาศด่วนเข้าห้องแชท</h2>
+            <textarea id="announceInput" rows="3" placeholder="พิมพ์ข้อความประกาศ..."></textarea>
+            <div class="announce-actions">
+              <select id="announceChannelSelect" class="channel-select"></select>
+              <button class="btn-primary" onclick="sendQuickAnnounce()">ส่งข้อความเข้าห้อง</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 4: ประวัติการทำงาน -->
+      <div id="dash-logs" class="dash-subtab" style="display:none;">
+        <section class="card">
+          <h2 class="card-title">📜 ประวัติการทำงานล่าสุด (LIVE LOGS)</h2>
+          <ul class="activity-list" id="activityList">
+            <li><span class="time">--:--:--</span> • ไม่มีข้อมูลประวัติ</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== VIEW 4: SHOP PAGE ==================== -->
+  <section id="view-shop" class="app-view">
+    <main class="container" style="max-width:760px;">
+      <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom:4px;">🛒 ร้านค้าแพ็กเกจเว็บไซต์ (STORE)</h2>
+          <p class="meta-sub">เติมเหรียญผ่าน Discord ด้วยคำสั่ง <code>/topup-bank</code> หรือ <code>/topup-truemoney</code> เงินเข้าบัญชีนี้ทันที</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="coin-pill">🪙 <span id="shopCoinBalance">0</span> เหรียญ</div>
+          <button class="btn-outline-sm" onclick="refreshMyBalance()">🔄 รีเฟรชยอดเงิน</button>
+        </div>
+      </div>
+
+      <!-- คำแนะนำวิธีเติมเงินผ่าน Discord -->
+      <div class="card" style="margin-bottom:16px;background:#111113;border:1px solid #27272a;">
+        <h4 style="margin-bottom:6px;">💳 วิธีเติมเหรียญเข้าบัญชีผ่าน Discord (เข้าเว็บทันที)</h4>
+        <ul style="margin-left:18px;font-size:0.88rem;color:#a1a1aa;line-height:1.7;">
+          <li><strong>โอนธนาคาร SCB (4311985882 — นายสรวิชญ์ ชายสีอ่อน):</strong> พิมพ์คำสั่ง <code>/topup-bank</code> ในเซิร์ฟเวอร์ที่มีบอท กรอกจำนวนเงินและแนบสลิป เมื่อแอดมินกดยืนยัน เหรียญจะเข้าบัญชีนี้ทันที</li>
+          <li><strong>ซองอั่งเปา TrueMoney Wallet:</strong> พิมพ์คำสั่ง <code>/topup-truemoney</code> และวางลิงก์ซองอั่งเปา เหรียญเข้าบัญชีทันทีอัตโนมัติ</li>
+        </ul>
+      </div>
+
+      <div class="card creatorium-product-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <span class="ai-badge">LIFETIME ACCESS</span>
+            <h2 style="font-size:1.4rem;margin:6px 0;">CREATORIUM</h2>
+            <p class="meta-sub" style="max-width:480px;line-height:1.6;">
+              ปลดล็อคระบบ <strong>Universal AI Command Engine</strong> เต็มรูปแบบ สามารถสั่ง AI เขียนโค้ดคำสั่งใหม่ได้ทั้ง <code>/</code> (Slash Command) และ <code>!</code> (Prefix Command) ไม่จำกัด พร้อมซิงค์เข้าบอทอัตโนมัติ
+            </p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.5rem;font-weight:700;">199 เหรียญ</div>
+            <small class="meta-sub">ปลดล็อคถาวร</small>
+          </div>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:10px;">
+          <button id="buyCreatoriumBtn" class="btn-primary" onclick="buyCreatorium()">🛒 สั่งซื้อ CREATORIUM (199 เหรียญ)</button>
+        </div>
+      </div>
+
+      <div class="redeem-box">
+        <h4>🎟️ กรอกโค้ดส่วนลด / โค้ดเหรียญฟรี</h4>
+        <div class="redeem-input-row">
+          <input type="text" id="userRedeemInput" placeholder="กรอกรหัสโค้ดที่นี่..." style="text-transform: uppercase;">
+          <button class="btn-white-sm" onclick="redeemUserCode()">ใช้โค้ด</button>
+        </div>
+        <p id="activeDiscountBadge" class="discount-badge" style="display:none;"></p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== VIEW 5: OWNER ADMIN BACKOFFICE (เฉพาะ p.hxmster) ==================== -->
+  <section id="view-owner" class="app-view">
+    <main class="container">
+      <section class="card" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h3 class="card-title" style="margin-bottom:4px;">🔌 ควบคุมการทำงาน & สถานะบอท (เฉพาะ p.hxmster)</h3>
+            <div id="ownerBotPowerBadge" style="font-size:0.85rem;font-weight:600;color:#22c55e;">
+              🟢 บอทกำลังออนไลน์ (พร้อมให้บริการ)
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;">
+            <span>เปิดใช้งานบอท</span>
+            <input
+              type="checkbox"
+              id="ownerBotPowerSwitch"
+              checked
+              onchange="toggleOwnerBotPower(this.checked)"
+              style="width:20px;height:20px;cursor:pointer;"
+            />
+          </label>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:14px 0;" />
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+          <div>
+            <label class="form-label">สถานะจุดสี (Status)</label>
+            <select id="ownerBotStatusSelect" class="channel-select">
+              <option value="online">🟢 ออนไลน์ (Online)</option>
+              <option value="idle">🌙 ไม่อยู่ (Idle)</option>
+              <option value="dnd">⛔ ห้ามรบกวน (Do Not Disturb)</option>
+              <option value="invisible">👻 ออฟไลน์ / ซ่อนตัว (Invisible)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">รูปแบบกิจกรรม (Activity Type)</label>
+            <select id="ownerBotActivityType" class="channel-select">
+              <option value="Custom">💬 ข้อความสถานะ Bio (Custom)</option>
+              <option value="Playing">🎮 กำลังเล่น (Playing)</option>
+              <option value="Listening">🎧 กำลังฟัง (Listening)</option>
+              <option value="Watching">📺 กำลังรับชม (Watching)</option>
+              <option value="Competing">🏆 กำลังแข่งขัน (Competing)</option>
+            </select>
+          </div>
+
+          <div style="grid-column: span 2;">
+            <label class="form-label">ข้อความสถานะ Bio ที่ต้องการให้แสดงบนบอท</label>
+            <div style="display:flex;gap:8px;">
+              <input
+                type="text"
+                id="ownerBotActivityText"
+                class="text-input"
+                placeholder="เช่น กำลังพัฒนาระบบใหม่ 🔧 หรือ /help"
+                maxlength="128"
+              />
+              <button type="button" class="btn-primary" style="white-space:nowrap;" onclick="saveOwnerBotPresence()">
+                💾 บันทึกสถานะ
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h2 class="card-title" style="margin-bottom:4px;">👑 ระบบหลังบ้านเจ้าของเว็บไซต์ (p.hxmster)</h2>
+        <p class="meta-sub">อนุมัติคำสั่ง AI, ยืนยันยอดเติมเงินจาก Discord และจัดการสิทธิ์สมาชิกทั้งหมด</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="card">
+          <h3 class="card-title">🤖 คำสั่ง AI ที่รออนุมัติ</h3>
+          <div id="ownerPendingCmdsList" class="owner-list">กำลังโหลด...</div>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title">💸 รายการเติมเงินจาก Discord</h3>
+          <div id="ownerTopupsList" class="owner-list">กำลังโหลด...</div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:16px;">
+        <h3 class="card-title">👥 จัดการสมาชิก & เหรียญ & สิทธิ์ CREATORIUM</h3>
+        <div id="ownerUsersList" class="owner-list">กำลังโหลด...</div>
+      </section>
+
+      <section class="card" style="margin-top:16px;">
+        <h3 class="card-title">🎁 สร้างโค้ดแจกสมาชิก (เหรียญฟรี / ส่วนลด)</h3>
+        <div class="code-builder-grid">
+          <div class="form-group">
+            <label class="form-label">สร้างโค้ด : (ใส่โค้ดที่ต้องการแจก)</label>
+            <input type="text" id="newPromoCode" class="text-input" placeholder="เช่น FREE50 หรือ SAVE20" style="text-transform: uppercase;">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">หมวดหมู่โค้ด</label>
+            <select id="newPromoType" class="channel-select" style="width:100%;">
+              <option value="coins">🪙 โค้ดเหรียญฟรี (รับเหรียญเข้าบัญชีทันที)</option>
+              <option value="discount">🎟️ โค้ดส่วนลด (ลดราคาสินค้า CREATORIUM)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">จำนวนเหรียญที่จะได้รับ / มูลค่าส่วนลด (เหรียญ)</label>
+            <input type="number" id="newPromoValue" class="text-input" min="1" placeholder="เช่น 50">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">จำกัดจำนวนการใช้โค้ด (คน/ครั้ง)</label>
+            <input type="number" id="newPromoMaxUses" class="text-input" min="1" placeholder="เช่น 10">
+          </div>
+        </div>
+
+        <button class="btn-white-sm" onclick="createPromoCode()" style="margin-top: 12px;">
+          + สร้างและเปิดใช้งานโค้ด
+        </button>
+
+        <div id="ownerCodesList" style="margin-top: 16px;"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- Modal ตั้งค่าคำสั่งบอท -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="cmd-badge" id="modalCmdTitle">/setup</span>
+          <p class="modal-subtitle" id="modalCmdDesc">ตั้งค่าคำสั่ง</p>
+        </div>
+        <button class="modal-close" onclick="closeCmdModal()">✕</button>
+      </div>
+      <form id="modalForm" class="modal-body"></form>
+    </div>
+  </div>
+
+  <!-- แถบนำทางด้านล่างสำหรับมือถือ -->
+  <nav class="bottom-nav" id="mobileBottomNav" style="display:none;grid-template-columns:repeat(3,1fr);">
+    <button class="bottom-item" onclick="switchView('servers')">
+      <span>🎮</span>
+      <span>เซิร์ฟเวอร์</span>
+    </button>
+    <button class="bottom-item" onclick="switchView('dashboard')">
+      <span>⚡</span>
+      <span>แดชบอร์ด</span>
+    </button>
+    <button class="bottom-item" onclick="switchView('shop')">
+      <span>🛒</span>
+      <span>ร้านค้า</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast">ดำเนินการสำเร็จ</div>
+  <script src="script.js"></script>
+</body>
+</html>
