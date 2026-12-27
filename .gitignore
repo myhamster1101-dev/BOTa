@@ -1,0 +1,4 @@
+node_modules/
+.env
+guilds-db.json
+.DS_Store
